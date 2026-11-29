@@ -56,25 +56,25 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (0456e5c)` |
+| AzerothCore | `17.0.0-dev (6d30321)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 199.9 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:adf93462d220db4438bd0d9a3a400703a05e7bb0da7aef25956a57cfd29a7d65` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:adf93462d220db4438bd0d9a3a400703a05e7bb0da7aef25956a57cfd29a7d65` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 65e5a98 to 0456e5c.
-- 57d7b10: fix(Core/Vehicle): Keep a player vehicle's passengers across a map change (#28590)
-- 54dc2f3: fix(Core/Spells): Fix autocast conditions and stacking for hunter pet abilities (#27422)
-- 14e95f0: fix(Core/Guild): Show items put in a new bank tab (#28586)
-- 5b770cc: fix(Core/Petitions): Keep unsigned charters signable after restart (#28589)
+- AzerothCore master advanced from 0456e5c to 6d30321.
+- 6b30a18: chore(DB): import pending files
+- f785e2b: fix(DB/Quest): Implement Sar'this Event for quest The Soul Cannon of Reth'hedron (#27897)
+- 8faa69a: chore(DB): import pending files
+- 9471e19: fix(Scripts/Spells): Extend Rupture damage with Glyph of Backstab (#28332)
 <!-- versions:end -->
 
 ---

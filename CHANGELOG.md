@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-6d30321] — 2026-11-29
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (6d30321)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 0456e5c to 6d30321.
+  - 6b30a18: chore(DB): import pending files
+  - f785e2b: fix(DB/Quest): Implement Sar'this Event for quest The Soul Cannon of Reth'hedron (#27897)
+  - 8faa69a: chore(DB): import pending files
+  - 9471e19: fix(Scripts/Spells): Extend Rupture damage with Glyph of Backstab (#28332)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR): `dgcosenza/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-0456e5c] — 2026-11-28
 
 ### Automated Daily Build
