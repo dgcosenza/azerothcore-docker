@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/azerothcore-docker?logo=github)](https://github.com/dgcosenza/azerothcore-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/ac-wotlk-worldserver?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/ac-wotlk-worldserver)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/ac-wotlk-worldserver/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/ac-wotlk-worldserver)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/azerothcore-docker/pkgs/container/ac-wotlk-worldserver)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/azerothcore-docker/pkgs/container/ac-wotlk-worldserver)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/azerothcore-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--2.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/azerothcore-docker?logo=github)](https://github.com/dgcosenza/azerothcore-docker/issues)
@@ -36,6 +36,7 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
   - [`dgcosenza/ac-wotlk-authserver`](https://hub.docker.com/r/dgcosenza/ac-wotlk-authserver)
   - [`dgcosenza/ac-wotlk-db-import`](https://hub.docker.com/r/dgcosenza/ac-wotlk-db-import)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/ac-wotlk-worldserver`](https://github.com/dgcosenza/azerothcore-docker/pkgs/container/ac-wotlk-worldserver) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver`](https://gitlab.com/dgcosenza/containers/container_registry), [`ac-wotlk-authserver`](https://gitlab.com/dgcosenza/containers/container_registry), [`ac-wotlk-db-import`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digests)
 - **Source Repository:** [`dgcosenza/azerothcore-docker`](https://github.com/dgcosenza/azerothcore-docker)
 - **Upstream Application:** [`azerothcore/azerothcore-wotlk`](https://github.com/azerothcore/azerothcore-wotlk) (AGPL-3.0 / GPL-2.0)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/azerothcore-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/azerothcore-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -66,6 +67,7 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` |
 | GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:3ced08e5f39b5638f796dacfa058631ae28424365aeb41328182f6cfe8338ef1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
