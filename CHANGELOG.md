@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-0cb60ea] — 2026-11-30
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (0cb60ea)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 6d30321 to 0cb60ea.
+  - fbb8ff6: fix(Core/Spells): Fire CAST phase procs for triggered spells (#28609)
+  - 701393e: chore(DB): import pending files
+  - f982184: fix(DB/Scholomance): Make Vectus and Marduk hostile on Dawn's Gambit (#28616)
+  - 509db9e: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-6d30321] — 2026-11-29
 
 ### Automated Daily Build
