@@ -36,7 +36,7 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
   - [`dgcosenza/ac-wotlk-authserver`](https://hub.docker.com/r/dgcosenza/ac-wotlk-authserver)
   - [`dgcosenza/ac-wotlk-db-import`](https://hub.docker.com/r/dgcosenza/ac-wotlk-db-import)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/ac-wotlk-worldserver`](https://github.com/dgcosenza/azerothcore-docker/pkgs/container/ac-wotlk-worldserver) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver`](https://gitlab.com/dgcosenza/containers/container_registry), [`ac-wotlk-authserver`](https://gitlab.com/dgcosenza/containers/container_registry), [`ac-wotlk-db-import`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digests)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver`](https://gitlab.com/dgcosenza/containers/container_registry/13089864), [`ac-wotlk-authserver`](https://gitlab.com/dgcosenza/containers/container_registry/13089866), [`ac-wotlk-db-import`](https://gitlab.com/dgcosenza/containers/container_registry/13089862) (identical signed digests)
 - **Source Repository:** [`dgcosenza/azerothcore-docker`](https://github.com/dgcosenza/azerothcore-docker)
 - **Upstream Application:** [`azerothcore/azerothcore-wotlk`](https://github.com/azerothcore/azerothcore-wotlk) (AGPL-3.0 / GPL-2.0)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/azerothcore-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/azerothcore-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -83,6 +83,8 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 
 ## Supported Tags
 
+Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/ac-wotlk-*`), **GHCR** (`ghcr.io/dgcosenza/ac-wotlk-*`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/ac-wotlk-*`).
+
 Each of the three repositories (`ac-wotlk-worldserver`, `ac-wotlk-authserver`, `ac-wotlk-db-import`) publishes:
 
 | Tag | Policy | Description |
@@ -108,7 +110,7 @@ image: dgcosenza/ac-wotlk-worldserver:latest@sha256:<digest>
 | `linux/amd64` | **Published & natively tested** | Built, smoke-tested, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed on native x86_64 CI runners. |
 | `linux/arm64` | **Not supported (upstream limitation)** | Upstream `acore/ac-wotlk-*` images and Oracle's official Debian 13 (`trixie`) MySQL 8.4 LTS APT repository (`libmysqlclient-dev` / `libmysqlclient24` required by AzerothCore's C API) ship `amd64` binaries only. |
 
-Identical signed OCI digests are published to **Docker Hub** and **GHCR** (`ghcr.io/dgcosenza/ac-wotlk-*`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/azerothcore-docker/releases).
+Identical signed OCI digests are published to **Docker Hub**, **GHCR** (`ghcr.io/dgcosenza/ac-wotlk-*`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/ac-wotlk-*`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/azerothcore-docker/releases).
 ---
 
 ## Quick Start
@@ -156,7 +158,7 @@ All upstream `AC_*` configuration overrides (e.g., `AC_LOGIN_DATABASE_INFO`, `AC
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -171,6 +173,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/azerothcore-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/ac-wotlk-worldserver:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/azerothcore-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations and SLSA Build Provenance
@@ -229,7 +237,7 @@ done
 2. **Cached / scheduled no-cache rebuild:** Builds all three targets (`authserver`, `worldserver`, `db-import`) with `--no-cache` on scheduled daily runs and Buildx/ccache acceleration on push/PR builds, upgrading Debian 13 packages and emitting **SPDX SBOM** and provenance artifacts.
 3. **Vulnerability fix and gate:** Scans all three targets with **Trivy** (table, JSON, SARIF upload, blocking `--ignore-unfixed` gate) and **Grype** (blocking `--only-fixed` gate, severity cutoff `negligible`), diffs CVEs against the previous scan, and retains reports for 90 days.
 4. **Smoke test:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/azerothcore-docker/blob/main/tests/smoke.sh) across all three targets (UID/GID `1000`, `tini` PID 1, `mysql`/`mysqladmin`, `ldd` linkage, `--version`/`--help`, non-clobbering `entrypoint.sh` config seeding, negative TCP healthcheck).
-5. **Publish:** On non-PR builds when Docker Hub secrets are configured, pushes matching tags to `dgcosenza/ac-wotlk-authserver`, `dgcosenza/ac-wotlk-worldserver`, and `dgcosenza/ac-wotlk-db-import` and records the worldserver digest.
+5. **Publish:** On non-PR builds when Docker Hub secrets are configured, publishes identical Cosign-signed digests for `ac-wotlk-authserver`, `ac-wotlk-worldserver`, and `ac-wotlk-db-import` to Docker Hub, GHCR, and GitLab Container Registry and records the digests.
 6. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` with `[skip ci]` when content changes, then syncs Docker Hub descriptions for all three repositories via `peter-evans/dockerhub-description`.
 7. **Failure alerting:** On failure, CI opens or updates a single GitHub issue labeled `ci-failure` with the failing job and run link, and auto-closes it on the next green run.
 
