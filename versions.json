@@ -23,17 +23,17 @@
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "target_digests": {
-    "authserver": "sha256:999e1cf873b534b80ed627a71c8580462bbd6395325013c13384204e90eca8f8",
-    "worldserver": "dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9",
-    "db-import": "sha256:e415dc175133be4d65cf1cecdaba24fa0ed972d9a0116d4fd702eba73c4eb959"
+    "authserver": "sha256:971da848d9d57ba6334715e4bc27910997a064fd339703095e099179e50cad51",
+    "worldserver": "dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897",
+    "db-import": "sha256:95da9a2b0891f9843b94f84e03c9caede372b154283e62019059eeb33457db6f"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-11-30",
-  "built_at_utc": "2026-11-30T17:15:58Z",
-  "image_digest": "dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9",
-  "ghcr_digest": "ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9",
+  "build_date": "2026-12-01",
+  "built_at_utc": "2026-12-01T20:57:06Z",
+  "image_digest": "dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897",
+  "ghcr_digest": "ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",

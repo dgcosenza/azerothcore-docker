@@ -64,19 +64,12 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 200.1 MB` |
-| Last verified build (UTC) | `2026-11-30` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:218f24e10097a36292d091ebd826eb30be0a99ec7db025c3816bb57411308bc9` |
+| Last verified build (UTC) | `2026-12-01` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
-
-**Recent upstream changes:**
-- AzerothCore master advanced from 6d30321 to 0cb60ea.
-- fbb8ff6: fix(Core/Spells): Fire CAST phase procs for triggered spells (#28609)
-- 701393e: chore(DB): import pending files
-- f982184: fix(DB/Scholomance): Make Vectus and Marduk hostile on Dawn's Gambit (#28616)
-- 509db9e: chore(DB): import pending files
 <!-- versions:end -->
 
 ---
