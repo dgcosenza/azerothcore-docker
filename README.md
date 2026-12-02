@@ -57,19 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (0cb60ea)` |
+| AzerothCore | `17.0.0-dev (4754888)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 200.1 MB` |
-| Last verified build (UTC) | `2026-12-01` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:1569d58151c7bb7da6cd43afd9811948055cc67ef05d97dae2262c9429fad897` |
+| Last verified build (UTC) | `2026-12-02` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
+
+**Recent upstream changes:**
+- AzerothCore master advanced from 0cb60ea to 4754888.
+- 6d117f5: fix(DB/SpellGroup): Stop Faerie Fire armor reduction stacking with minor armor debuffs (#28620)
+- 95c0f8d: chore(DB): import pending files
+- 67c96ee: fix(DB/Ulduar): Despawn Molgeim's Rune of Power after 37s (#28629)
+- 4754888: chore(DB): import pending files
 <!-- versions:end -->
 
 ---

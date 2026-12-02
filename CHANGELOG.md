@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-4754888] — 2026-12-02
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (4754888)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 0cb60ea to 4754888.
+  - 6d117f5: fix(DB/SpellGroup): Stop Faerie Fire armor reduction stacking with minor armor debuffs (#28620)
+  - 95c0f8d: chore(DB): import pending files
+  - 67c96ee: fix(DB/Ulduar): Despawn Molgeim's Rune of Power after 37s (#28629)
+  - 4754888: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-0cb60ea] — 2026-12-01
 
 ### Automated Daily Build
