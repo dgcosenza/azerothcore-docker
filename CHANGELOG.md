@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-78e9e92] — 2026-12-03
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (78e9e92)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 4754888 to 78e9e92.
+  - cf64b31: fix(Core/Groups): Send each aura's flags in SMSG_PARTY_MEMBER_STATS (#28637)
+  - 0785d0d: fix(Core/Handlers): Send the subcode the client reads in SMSG_READ_ITEM_FAILED (#28642)
+  - f209529: fix(Core/Handlers): Send the trade update sequence the client expects (#28641)
+  - 082ad0d: fix(Core/Packets): Send absorbed before resisted in SMSG_ENVIRONMENTAL_DAMAGE_LOG (#28640)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:40e3468f2c2eac0b13403c13220f53bd953f9b2fb02681e6d1611a07213631a3` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-4754888] — 2026-12-02
 
 ### Automated Daily Build

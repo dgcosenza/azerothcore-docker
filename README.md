@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (4754888)` |
+| AzerothCore | `17.0.0-dev (78e9e92)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 200.1 MB` |
-| Last verified build (UTC) | `2026-12-02` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:caa1ae235fee33d2d8d8a5f406dc2f7577433e8d8b5c03dac73bc61bb494f115` |
+| Last verified build (UTC) | `2026-12-03` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:40e3468f2c2eac0b13403c13220f53bd953f9b2fb02681e6d1611a07213631a3` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:40e3468f2c2eac0b13403c13220f53bd953f9b2fb02681e6d1611a07213631a3` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:40e3468f2c2eac0b13403c13220f53bd953f9b2fb02681e6d1611a07213631a3` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 0cb60ea to 4754888.
-- 6d117f5: fix(DB/SpellGroup): Stop Faerie Fire armor reduction stacking with minor armor debuffs (#28620)
-- 95c0f8d: chore(DB): import pending files
-- 67c96ee: fix(DB/Ulduar): Despawn Molgeim's Rune of Power after 37s (#28629)
-- 4754888: chore(DB): import pending files
+- AzerothCore master advanced from 4754888 to 78e9e92.
+- cf64b31: fix(Core/Groups): Send each aura's flags in SMSG_PARTY_MEMBER_STATS (#28637)
+- 0785d0d: fix(Core/Handlers): Send the subcode the client reads in SMSG_READ_ITEM_FAILED (#28642)
+- f209529: fix(Core/Handlers): Send the trade update sequence the client expects (#28641)
+- 082ad0d: fix(Core/Packets): Send absorbed before resisted in SMSG_ENVIRONMENTAL_DAMAGE_LOG (#28640)
 <!-- versions:end -->
 
 ---
