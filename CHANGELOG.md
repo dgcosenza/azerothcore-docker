@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-dd740eb] — 2026-12-04
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (dd740eb)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 78e9e92 to dd740eb.
+  - 015d1cf: chore(DB): import pending files
+  - 5bfa34d: fix(Core/Movement): Send SMSG_FLIGHT_SPLINE_SYNC for cyclic splines (#28660)
+  - 165bdfd: fix(Scripts/Moonglade): Start No Mere Dream escort from Grasp of the Emerald Dream (#28631)
+  - 438aa6f: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:4e926be5b0144ef81d9048dd3657c011a5ac5cbd8b3bcb582f3ba6c9428c2aff` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-78e9e92] — 2026-12-03
 
 ### Automated Daily Build
