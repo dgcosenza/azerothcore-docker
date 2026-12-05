@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (dd740eb)` |
+| AzerothCore | `17.0.0-dev (e4c6b21)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 200.2 MB` |
-| Last verified build (UTC) | `2026-12-04` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:4e926be5b0144ef81d9048dd3657c011a5ac5cbd8b3bcb582f3ba6c9428c2aff` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:4e926be5b0144ef81d9048dd3657c011a5ac5cbd8b3bcb582f3ba6c9428c2aff` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:4e926be5b0144ef81d9048dd3657c011a5ac5cbd8b3bcb582f3ba6c9428c2aff` |
+| Uncompressed size (per arch) | `amd64: 200.3 MB` |
+| Last verified build (UTC) | `2026-12-05` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 78e9e92 to dd740eb.
-- 015d1cf: chore(DB): import pending files
-- 5bfa34d: fix(Core/Movement): Send SMSG_FLIGHT_SPLINE_SYNC for cyclic splines (#28660)
-- 165bdfd: fix(Scripts/Moonglade): Start No Mere Dream escort from Grasp of the Emerald Dream (#28631)
-- 438aa6f: chore(DB): import pending files
+- AzerothCore master advanced from dd740eb to e4c6b21.
+- 113820f: chore(DB): import pending files
+- 85b6e27: fix(Scripts/DireMaul): Implement the Warlock Dreadsteed ritual (#28619)
+- 6cf7482: chore(DB): import pending files
+- 6d16b10: fix(Scripts/Pet): Restore the Argent Squire gossip (#28022)
 <!-- versions:end -->
 
 ---

@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-e4c6b21] — 2026-12-05
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (e4c6b21)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from dd740eb to e4c6b21.
+  - 113820f: chore(DB): import pending files
+  - 85b6e27: fix(Scripts/DireMaul): Implement the Warlock Dreadsteed ritual (#28619)
+  - 6cf7482: chore(DB): import pending files
+  - 6d16b10: fix(Scripts/Pet): Restore the Argent Squire gossip (#28022)
+- CVEs resolved since previous scan: `CVE-2026-107494`, `CVE-2026-124709`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-dd740eb] — 2026-12-04
 
 ### Automated Daily Build
