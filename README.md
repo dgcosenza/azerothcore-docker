@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (e4c6b21)` |
+| AzerothCore | `17.0.0-dev (d5111ca)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 200.3 MB` |
-| Last verified build (UTC) | `2026-12-05` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:210814b58a1ecbd45ae3f7f82d20cd0500fd1f4eb59f86841cb5661dde9360ee` |
+| Uncompressed size (per arch) | `amd64: 200.4 MB` |
+| Last verified build (UTC) | `2026-12-06` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from dd740eb to e4c6b21.
-- 113820f: chore(DB): import pending files
-- 85b6e27: fix(Scripts/DireMaul): Implement the Warlock Dreadsteed ritual (#28619)
-- 6cf7482: chore(DB): import pending files
-- 6d16b10: fix(Scripts/Pet): Restore the Argent Squire gossip (#28022)
+- AzerothCore master advanced from e4c6b21 to d5111ca.
+- 2e86f16: fix(Core/Globals): Reserve character GUIDs retained by achievements (#28329)
+- 670e825: fix(Core/Quests): Keep WotLK skill points valid (#28434)
+- 3381cc1: fix(DB/Spells): Make Bone Storm ignore armor (#28702)
+- 55e6d8a: chore(DB): import pending files
 <!-- versions:end -->
 
 ---
