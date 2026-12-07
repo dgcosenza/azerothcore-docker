@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-b0049ff] — 2026-12-07
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (b0049ff)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from d5111ca to b0049ff.
+  - 44c6f68: fix(Scripts/Spells): Let HoTs proc healing trinkets (#28713)
+  - 3db98c5: fix(Core/Player): Check state for spirit healers and resurrection (#28716)
+  - 2ffd276: fix(Core/Spells): Stop redirected chain spells from jumping (#28717)
+  - b895ce1: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:10e1fff1127efca3302d1dcef452568ecb72ad40f399931de24ee1be4889db80` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-d5111ca] — 2026-12-06
 
 ### Automated Daily Build

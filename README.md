@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (d5111ca)` |
+| AzerothCore | `17.0.0-dev (b0049ff)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 200.4 MB` |
-| Last verified build (UTC) | `2026-12-06` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:590a23ab54fe49d2a9d20c44f51405daf2f752fd3ea197ab0f798b0a48421944` |
+| Uncompressed size (per arch) | `amd64: 200.5 MB` |
+| Last verified build (UTC) | `2026-12-07` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:10e1fff1127efca3302d1dcef452568ecb72ad40f399931de24ee1be4889db80` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:10e1fff1127efca3302d1dcef452568ecb72ad40f399931de24ee1be4889db80` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:10e1fff1127efca3302d1dcef452568ecb72ad40f399931de24ee1be4889db80` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from e4c6b21 to d5111ca.
-- 2e86f16: fix(Core/Globals): Reserve character GUIDs retained by achievements (#28329)
-- 670e825: fix(Core/Quests): Keep WotLK skill points valid (#28434)
-- 3381cc1: fix(DB/Spells): Make Bone Storm ignore armor (#28702)
-- 55e6d8a: chore(DB): import pending files
+- AzerothCore master advanced from d5111ca to b0049ff.
+- 44c6f68: fix(Scripts/Spells): Let HoTs proc healing trinkets (#28713)
+- 3db98c5: fix(Core/Player): Check state for spirit healers and resurrection (#28716)
+- 2ffd276: fix(Core/Spells): Stop redirected chain spells from jumping (#28717)
+- b895ce1: chore(DB): import pending files
 <!-- versions:end -->
 
 ---
