@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-e15fa12] — 2026-12-08
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (e15fa12)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from b0049ff to e15fa12.
+  - 193c0df: fix(Core/Chat): Fix BG raid warnings and AFK/DND handling (#28737)
+  - e2ac2eb: fix(DB/Gameobject): Remove unpooled legacy Bloodmyst Isle ore veins (#28632)
+  - 131b1e8: chore(DB): import pending files
+  - 2b2c2f4: fix(Scripts/UtgardePinnacle): Correct Svala's flight, hover and death (#28664)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:4b9c626d544d24ae45c0361ace54af1f1bfd82c4cffbb33761bdc369b4b52c89` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-b0049ff] — 2026-12-07
 
 ### Automated Daily Build
