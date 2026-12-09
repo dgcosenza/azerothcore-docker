@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-fb8debd] — 2026-12-09
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (fb8debd)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from e15fa12 to fb8debd.
+  - c8cce2f: fix(Core/Network): Add pre-login deadlines to world and auth sockets (#28748)
+  - af4bbba: fix(Scripts/StormPeaks): Add Iron Watcher speed-up and emotes (#28750)
+  - 73b1aa0: chore(DB): import pending files
+  - 7b4eeeb: fix(Core/Movement): Let knockbacks override server jumps on players (#28753)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:6e1d24a7c3e649202f8720991ab89837380f216ef1877d8371cb376169ddd2ad` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-e15fa12] — 2026-12-08
 
 ### Automated Daily Build
