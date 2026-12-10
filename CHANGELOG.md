@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-2d647b2] — 2026-12-10
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (2d647b2)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from fb8debd to 2d647b2.
+  - a918e76: fix(Core/Auction): Reply to refused bids, sales and cancels (#28781)
+  - bfd6747: fix(Core/Chat): Fix built-in channel rejoin, join replies and owner text (#28762)
+  - 4702334: fix(Core): Send SMSG_INVALIDATE_PLAYER and SMSG_GROUP_CANCEL (#28774)
+  - eb1136c: fix(Core/Stats): Fix character sheet dodge, parry, spell power and AP (#28772)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-fb8debd] — 2026-12-09
 
 ### Automated Daily Build

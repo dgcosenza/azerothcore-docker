@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (fb8debd)` |
+| AzerothCore | `17.0.0-dev (2d647b2)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 200.9 MB` |
-| Last verified build (UTC) | `2026-12-09` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:6e1d24a7c3e649202f8720991ab89837380f216ef1877d8371cb376169ddd2ad` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:6e1d24a7c3e649202f8720991ab89837380f216ef1877d8371cb376169ddd2ad` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:6e1d24a7c3e649202f8720991ab89837380f216ef1877d8371cb376169ddd2ad` |
+| Uncompressed size (per arch) | `amd64: 201.0 MB` |
+| Last verified build (UTC) | `2026-12-10` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from e15fa12 to fb8debd.
-- c8cce2f: fix(Core/Network): Add pre-login deadlines to world and auth sockets (#28748)
-- af4bbba: fix(Scripts/StormPeaks): Add Iron Watcher speed-up and emotes (#28750)
-- 73b1aa0: chore(DB): import pending files
-- 7b4eeeb: fix(Core/Movement): Let knockbacks override server jumps on players (#28753)
+- AzerothCore master advanced from fb8debd to 2d647b2.
+- a918e76: fix(Core/Auction): Reply to refused bids, sales and cancels (#28781)
+- bfd6747: fix(Core/Chat): Fix built-in channel rejoin, join replies and owner text (#28762)
+- 4702334: fix(Core): Send SMSG_INVALIDATE_PLAYER and SMSG_GROUP_CANCEL (#28774)
+- eb1136c: fix(Core/Stats): Fix character sheet dodge, parry, spell power and AP (#28772)
 <!-- versions:end -->
 
 ---
