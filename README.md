@@ -57,26 +57,24 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (2d647b2)` |
+| AzerothCore | `17.0.0-dev (9937495)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 201.0 MB` |
-| Last verified build (UTC) | `2026-12-10` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:bc75f61432b547d7a3170046095836305a7fcc37e563cac0128550552cba0e42` |
+| Last verified build (UTC) | `2026-12-11` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from fb8debd to 2d647b2.
-- a918e76: fix(Core/Auction): Reply to refused bids, sales and cancels (#28781)
-- bfd6747: fix(Core/Chat): Fix built-in channel rejoin, join replies and owner text (#28762)
-- 4702334: fix(Core): Send SMSG_INVALIDATE_PLAYER and SMSG_GROUP_CANCEL (#28774)
-- eb1136c: fix(Core/Stats): Fix character sheet dodge, parry, spell power and AP (#28772)
+- AzerothCore master advanced from 2d647b2 to 9937495.
+- 8a76e85: fix(Scripts/Ulduar): Keep Mimiron's phase 4 Laser Barrage beam on its damage (#28765)
+- 9937495: fix(Core/Warden): Count the full size of page and driver checks (#28794)
 <!-- versions:end -->
 
 ---

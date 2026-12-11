@@ -7,6 +7,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-9937495] — 2026-12-11
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (9937495)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 2d647b2 to 9937495.
+  - 8a76e85: fix(Scripts/Ulduar): Keep Mimiron's phase 4 Laser Barrage beam on its damage (#28765)
+  - 9937495: fix(Core/Warden): Count the full size of page and driver checks (#28794)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-2d647b2] — 2026-12-10
 
 ### Automated Daily Build
