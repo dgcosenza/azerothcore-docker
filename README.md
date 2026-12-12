@@ -57,24 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (9937495)` |
+| AzerothCore | `17.0.0-dev (fc82655)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 201.0 MB` |
-| Last verified build (UTC) | `2026-12-11` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:2184e28f26d4b9fdd53b9b5cdd2d47f6f9416cc93711a1a11fb5349b11cff7aa` |
+| Last verified build (UTC) | `2026-12-12` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 2d647b2 to 9937495.
-- 8a76e85: fix(Scripts/Ulduar): Keep Mimiron's phase 4 Laser Barrage beam on its damage (#28765)
-- 9937495: fix(Core/Warden): Count the full size of page and driver checks (#28794)
+- AzerothCore master advanced from 9937495 to fc82655.
+- efe1460: fix(Core/Groups): Pass leadership on when the leader stays offline (#28727)
+- 55db6dc: fix(Core/GameObject): Play despawn animation for single-use traps (#28775)
+- 94b84f9: fix(Core/BG): Send the SotA Titan Relic capture message to both teams (#28818)
+- 8684924: fix(Scripts/Quest): Give the Aquementas totem without being his target (#28832)
 <!-- versions:end -->
 
 ---

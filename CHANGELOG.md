@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-fc82655] — 2026-12-12
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (fc82655)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 9937495 to fc82655.
+  - efe1460: fix(Core/Groups): Pass leadership on when the leader stays offline (#28727)
+  - 55db6dc: fix(Core/GameObject): Play despawn animation for single-use traps (#28775)
+  - 94b84f9: fix(Core/BG): Send the SotA Titan Relic capture message to both teams (#28818)
+  - 8684924: fix(Scripts/Quest): Give the Aquementas totem without being his target (#28832)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-9937495] — 2026-12-11
 
 ### Automated Daily Build
