@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (fc82655)` |
+| AzerothCore | `17.0.0-dev (d06a5ef)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 201.0 MB` |
-| Last verified build (UTC) | `2026-12-12` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:94df10d2595f43540b92cd5d252cab69ba69c9e931fcd38897dd83be65b96b62` |
+| Last verified build (UTC) | `2026-12-13` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 9937495 to fc82655.
-- efe1460: fix(Core/Groups): Pass leadership on when the leader stays offline (#28727)
-- 55db6dc: fix(Core/GameObject): Play despawn animation for single-use traps (#28775)
-- 94b84f9: fix(Core/BG): Send the SotA Titan Relic capture message to both teams (#28818)
-- 8684924: fix(Scripts/Quest): Give the Aquementas totem without being his target (#28832)
+- AzerothCore master advanced from fc82655 to d06a5ef.
+- 724db58: fix(Scripts/Karazhan): Stop projectiles breaking Moroes' Vanish (#28838)
+- 4781042: fix(Core/Spells): Defer creature aggro on stealth removal (#28840)
+- 1aea2d1: fix(Core/Events): Convert event length to seconds on forced start/stop (#28749)
+- a1a521b: fix(Scripts/Spells): Drop usable Seaforium bomb on death in SotA (#28842)
 <!-- versions:end -->
 
 ---

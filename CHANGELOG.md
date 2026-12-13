@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-d06a5ef] — 2026-12-13
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (d06a5ef)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from fc82655 to d06a5ef.
+  - 724db58: fix(Scripts/Karazhan): Stop projectiles breaking Moroes' Vanish (#28838)
+  - 4781042: fix(Core/Spells): Defer creature aggro on stealth removal (#28840)
+  - 1aea2d1: fix(Core/Events): Convert event length to seconds on forced start/stop (#28749)
+  - a1a521b: fix(Scripts/Spells): Drop usable Seaforium bomb on death in SotA (#28842)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-fc82655] — 2026-12-12
 
 ### Automated Daily Build
