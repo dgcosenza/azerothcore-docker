@@ -11,7 +11,7 @@ rm -f "$CONF_DIR/.write-test" "$LOGS_DIR/.write-test" 2>/dev/null || true
 
 # Seed default .conf.dist files into CONF_DIR without clobbering existing custom configs
 if [ -d /azerothcore/env/ref/etc ]; then
-  cp -rn /azerothcore/env/ref/etc/. "$CONF_DIR/" 2>/dev/null || true
+  cp -Rn /azerothcore/env/ref/etc/. "$CONF_DIR/" 2>/dev/null || true
 fi
 
 CONF="${CONF_DIR}/${ACORE_COMPONENT}.conf"

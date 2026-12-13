@@ -505,6 +505,40 @@ jobs:
             IMAGE_REVISION=${{ github.sha }}
             IMAGE_SOURCE=https://github.com/${{ github.repository }}
 
+      - name: Verify pushed GHCR digests match scanned images (${{ matrix.arch }})
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+          DIG_AUTH: ${{ steps.push_auth.outputs.digest }}
+          DIG_WORLD: ${{ steps.push_world.outputs.digest }}
+          DIG_DB: ${{ steps.push_db.outputs.digest }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          verify_one() {
+            local target="$1" dig="$2"
+            local img="${IMAGE_PREFIX}-${target}:ci-candidate-${ARCH}"
+            local repo="${IMAGE_PREFIX}-${target}"
+            local scanned_layers manifest pushed_cfg bearer pushed_layers
+            scanned_layers="$(docker image inspect --format='{{json .RootFS.Layers}}' "$img" | jq -c '.')"
+            manifest="$(docker buildx imagetools inspect --raw "ghcr.io/${repo}@${dig}")"
+            pushed_cfg="$(printf '%s' "$manifest" | jq -r '.config.digest // empty')"
+            test -n "$pushed_cfg"
+            bearer="$(curl -fsSL -u "${GHCR_USER}:${GHCR_TOKEN}" "https://ghcr.io/token?service=ghcr.io&scope=repository:${repo}:pull" | jq -r '.token')"
+            pushed_layers="$(curl -fsSL -H "Authorization: Bearer ${bearer}" "https://ghcr.io/v2/${repo}/blobs/${pushed_cfg}" | jq -c '.rootfs.diff_ids')"
+            echo "[${target}] Scanned: ${scanned_layers} | Pushed: ${pushed_layers}"
+            if [ -z "$scanned_layers" ] || [ "$scanned_layers" = "null" ] || [ "$scanned_layers" != "$pushed_layers" ]; then
+              echo "ERROR: [${target}] Pushed GHCR rootfs layers differ from scanned local image!" >&2
+              exit 1
+            fi
+          }
+          verify_one authserver "$DIG_AUTH"
+          verify_one worldserver "$DIG_WORLD"
+          verify_one db-import "$DIG_DB"
+          echo "==> Cryptographic parity verified for all 3 AzerothCore images."
+
       - name: Record per-arch metadata
         shell: bash
         env:
@@ -608,7 +642,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Tag verified amd64 images on GHCR, mirror to Docker Hub, and Cosign sign/attest
+      - name: Stage verified amd64 images by commit tag, mirror to Docker Hub, and Cosign sign/attest
         id: index
         shell: bash
         env:
@@ -618,42 +652,45 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
+          cosign_retry() {
+            local _a
+            for _a in 1 2 3; do
+              "$@" && return 0
+              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
+              sleep 5
+            done
+            return 1
+          }
           SHA_TAG="sha-${GITHUB_SHA::7}"
           DATE_TAG="${VER}-${BDATE}"
           COMMIT_DATE_TAG="${VER}-${SHORT_SHA}-${BDATE}"
-          TAGS=("latest" "${VER}" "${DATE_TAG}" "${COMMIT_DATE_TAG}" "${SHA_TAG}")
 
           for t in authserver worldserver db-import; do
             IMG="${IMAGE_PREFIX}-${t}"
             DIG_AMD64="$(jq -r --arg t "$t" '.digests[$t]' .ci-in/arch-artifacts-amd64/arch-meta-amd64.json)"
             test -n "$DIG_AMD64"
 
-            for tag in "${TAGS[@]}"; do
-              crane tag "ghcr.io/${IMG}@${DIG_AMD64}" "$tag"
-            done
-
-            IDX="$(crane digest "ghcr.io/${IMG}:latest")"
+            crane tag "ghcr.io/${IMG}@${DIG_AMD64}" "${SHA_TAG}"
+            IDX="$(crane digest "ghcr.io/${IMG}:${SHA_TAG}")"
             REGISTRIES=("ghcr.io/${IMG}")
             if [ "$HUB_ENABLED" = "true" ]; then
-              crane copy "ghcr.io/${IMG}@${IDX}" "index.docker.io/${IMG}:latest"
-              for tag in "${TAGS[@]}"; do
-                [ "$tag" != "latest" ] && crane tag "index.docker.io/${IMG}@${IDX}" "$tag"
-              done
-              HUB_IDX="$(crane digest "index.docker.io/${IMG}:latest")"
+              crane copy "ghcr.io/${IMG}@${IDX}" "index.docker.io/${IMG}:${SHA_TAG}"
+              HUB_IDX="$(crane digest "index.docker.io/${IMG}:${SHA_TAG}")"
               test "$HUB_IDX" = "$IDX"
               REGISTRIES+=("index.docker.io/${IMG}")
             fi
 
             for reg in "${REGISTRIES[@]}"; do
-              cosign sign --yes "${reg}@${IDX}"
-              cosign attest --yes --predicate ".ci-in/arch-artifacts-amd64/sbom-${t}-amd64.spdx.json" --type spdxjson "${reg}@${DIG_AMD64}"
-              cosign attest --yes --predicate ".ci-in/arch-artifacts-amd64/sbom-${t}-amd64.cdx.json" --type cyclonedx "${reg}@${DIG_AMD64}"
+              cosign_retry cosign sign --yes "${reg}@${IDX}"
+              cosign_retry cosign attest --yes --predicate ".ci-in/arch-artifacts-amd64/sbom-${t}-amd64.spdx.json" --type spdxjson "${reg}@${DIG_AMD64}"
+              cosign_retry cosign attest --yes --predicate ".ci-in/arch-artifacts-amd64/sbom-${t}-amd64.cdx.json" --type cyclonedx "${reg}@${DIG_AMD64}"
             done
 
             KEY="${t//-/_}"
             echo "${KEY}_index=${IDX}" >> "$GITHUB_OUTPUT"
           done
           echo "date_tag=${DATE_TAG}" >> "$GITHUB_OUTPUT"
+          echo "commit_date_tag=${COMMIT_DATE_TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Attest SLSA Build L3 provenance (GHCR authserver)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -699,6 +736,54 @@ jobs:
           subject-name: index.docker.io/${{ env.IMAGE_PREFIX }}-db-import
           subject-digest: ${{ steps.index.outputs.db_import_index }}
           push-to-registry: true
+
+      - name: Verify Cosign OIDC signatures and promote public tags (GHCR + Docker Hub)
+        shell: bash
+        env:
+          VER: ${{ needs.resolve.outputs.upstream_version }}
+          DATE_TAG: ${{ steps.index.outputs.date_tag }}
+          COMMIT_DATE_TAG: ${{ steps.index.outputs.commit_date_tag }}
+          AUTH_IDX: ${{ steps.index.outputs.authserver_index }}
+          WORLD_IDX: ${{ steps.index.outputs.worldserver_index }}
+          DB_IDX: ${{ steps.index.outputs.db_import_index }}
+          HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
+        run: |
+          set -euo pipefail
+          cosign_retry() {
+            local _a
+            for _a in 1 2 3; do
+              "$@" && return 0
+              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
+              sleep 5
+            done
+            return 1
+          }
+          CERT_RE="^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/daily\.yml@refs/heads/main$"
+          OIDC_ISSUER="https://token.actions.githubusercontent.com"
+          TAGS=("latest" "${VER}" "${DATE_TAG}" "${COMMIT_DATE_TAG}")
+
+          promote_one() {
+            local target="$1" idx="$2"
+            local img="${IMAGE_PREFIX}-${target}"
+            cosign_retry cosign verify --certificate-identity-regexp="${CERT_RE}" --certificate-oidc-issuer="${OIDC_ISSUER}" "ghcr.io/${img}@${idx}" >/dev/null
+            if [ "$HUB_ENABLED" = "true" ]; then
+              cosign_retry cosign verify --certificate-identity-regexp="${CERT_RE}" --certificate-oidc-issuer="${OIDC_ISSUER}" "index.docker.io/${img}@${idx}" >/dev/null
+            fi
+            for tag in "${TAGS[@]}"; do
+              crane tag "ghcr.io/${img}@${idx}" "$tag"
+            done
+            test "$(crane digest "ghcr.io/${img}:latest")" = "${idx}"
+            if [ "$HUB_ENABLED" = "true" ]; then
+              for tag in "${TAGS[@]}"; do
+                crane tag "index.docker.io/${img}@${idx}" "$tag"
+              done
+              test "$(crane digest "index.docker.io/${img}:latest")" = "${idx}"
+            fi
+          }
+          promote_one authserver "$AUTH_IDX"
+          promote_one worldserver "$WORLD_IDX"
+          promote_one db-import "$DB_IDX"
+          echo "==> Promoted verified tags for all 3 AzerothCore images."
 
       - name: Mirror identical signed digests to GitLab Container Registry
         shell: bash
@@ -795,6 +880,14 @@ jobs:
           AUTH_IDX: ${{ steps.index.outputs.authserver_index }}
           DB_IDX: ${{ steps.index.outputs.db_import_index }}
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
+          RESOLVED_UPSTREAM_VERSION: ${{ needs.resolve.outputs.upstream_version }}
+          RESOLVED_UPSTREAM_COMMIT: ${{ needs.resolve.outputs.upstream_commit }}
+          RESOLVED_SHORT_SHA: ${{ needs.resolve.outputs.short_sha }}
+          RESOLVED_MOD_ALE_COMMIT: ${{ needs.resolve.outputs.mod_ale_commit }}
+          RESOLVED_MOD_ALE_SHORT: ${{ needs.resolve.outputs.mod_ale_short }}
+          RESOLVED_BASE_DIGEST: ${{ needs.resolve.outputs.base_digest }}
+          RESOLVED_BUILD_DATE_ISO: ${{ needs.resolve.outputs.build_date_iso }}
+          RESOLVED_CREATED: ${{ needs.resolve.outputs.created }}
         run: |
           set -euo pipefail
           DEBIAN_VER="$(jq -r '.debian_version' .ci-in/arch-artifacts-amd64/arch-meta-amd64.json)"
@@ -810,15 +903,15 @@ jobs:
             --arg image "${IMAGE_PREFIX}-worldserver" \
             --arg upstream_name "azerothcore/azerothcore-wotlk" \
             --arg upstream_license "GPL-2.0-only" \
-            --arg upstream_version "${{ needs.resolve.outputs.upstream_version }}" \
-            --arg upstream_commit "${{ needs.resolve.outputs.upstream_commit }}" \
-            --arg short_sha "${{ needs.resolve.outputs.short_sha }}" \
-            --arg mod_ale_commit "${{ needs.resolve.outputs.mod_ale_commit }}" \
-            --arg mod_ale_short "${{ needs.resolve.outputs.mod_ale_short }}" \
+            --arg upstream_version "${RESOLVED_UPSTREAM_VERSION}" \
+            --arg upstream_commit "${RESOLVED_UPSTREAM_COMMIT}" \
+            --arg short_sha "${RESOLVED_SHORT_SHA}" \
+            --arg mod_ale_commit "${RESOLVED_MOD_ALE_COMMIT}" \
+            --arg mod_ale_short "${RESOLVED_MOD_ALE_SHORT}" \
             --arg debian_version "${DEBIAN_VER}" \
-            --arg base_digest "${{ needs.resolve.outputs.base_digest }}" \
-            --arg build_date "${{ needs.resolve.outputs.build_date_iso }}" \
-            --arg built_at_utc "${{ needs.resolve.outputs.created }}" \
+            --arg base_digest "${RESOLVED_BASE_DIGEST}" \
+            --arg build_date "${RESOLVED_BUILD_DATE_ISO}" \
+            --arg built_at_utc "${RESOLVED_CREATED}" \
             --arg image_digest "${HUB_REF}" \
             --arg ghcr_digest "${GHCR_REF}" \
             --arg auth_idx "${AUTH_IDX}" \
