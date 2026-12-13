@@ -57,7 +57,7 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (d06a5ef)` |
+| AzerothCore | `17.0.0-dev (4e71dde)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
@@ -65,18 +65,18 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 201.0 MB` |
 | Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:bf715a1fced66d5d1253933e44709827703fe6c7440f2bd2cba2d53df5db4c96` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from fc82655 to d06a5ef.
-- 724db58: fix(Scripts/Karazhan): Stop projectiles breaking Moroes' Vanish (#28838)
-- 4781042: fix(Core/Spells): Defer creature aggro on stealth removal (#28840)
-- 1aea2d1: fix(Core/Events): Convert event length to seconds on forced start/stop (#28749)
-- a1a521b: fix(Scripts/Spells): Drop usable Seaforium bomb on death in SotA (#28842)
+- AzerothCore master advanced from d06a5ef to 4e71dde.
+- 04f8574: fix(DB/Gossip): Fix Loh'atu's pre-quest greeting (#28841)
+- 1ecb4da: fix(Core/Spells): Start a queued cast's GCD where the previous one ended (#28843)
+- d132844: chore(DB): import pending files
+- f6eb332: fix(DB/SAI): replace waypoint cast scripts with SmartAI (#28769)
 <!-- versions:end -->
 
 ---
