@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-8d145b2] — 2026-12-14
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (8d145b2)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 4e71dde to 8d145b2.
+  - 4fc9833: fix(Core/Accounts): Reject invalid UTF-8 in AccountMgr string checks (#28776)
+  - 3798e33: fix(Core/Spells): Keep party and raid area auras off totems (#28856)
+  - b5a1e2e: docs(Agents): Name sniffs by build only in SOURCE (#28853)
+  - 358c7db: fix(DB/Instance): Check the raid leader for ICC heroic access (#28863)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (11 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:a4459a434fd2d77e33e9cf077448620eb5be8afa53fff4a6ba4c2fc31f882227` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-4e71dde] — 2026-12-13
 
 ### Automated Daily Build

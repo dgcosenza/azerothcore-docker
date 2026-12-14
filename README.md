@@ -57,26 +57,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (4e71dde)` |
+| AzerothCore | `17.0.0-dev (8d145b2)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 201.0 MB` |
-| Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:5d95669dd29a79af083447b9723f3756b20161448fc49065fada6d866c4b7a79` |
+| Last verified build (UTC) | `2026-12-14` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:a4459a434fd2d77e33e9cf077448620eb5be8afa53fff4a6ba4c2fc31f882227` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:a4459a434fd2d77e33e9cf077448620eb5be8afa53fff4a6ba4c2fc31f882227` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:a4459a434fd2d77e33e9cf077448620eb5be8afa53fff4a6ba4c2fc31f882227` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (11 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from d06a5ef to 4e71dde.
-- 04f8574: fix(DB/Gossip): Fix Loh'atu's pre-quest greeting (#28841)
-- 1ecb4da: fix(Core/Spells): Start a queued cast's GCD where the previous one ended (#28843)
-- d132844: chore(DB): import pending files
-- f6eb332: fix(DB/SAI): replace waypoint cast scripts with SmartAI (#28769)
+- AzerothCore master advanced from 4e71dde to 8d145b2.
+- 4fc9833: fix(Core/Accounts): Reject invalid UTF-8 in AccountMgr string checks (#28776)
+- 3798e33: fix(Core/Spells): Keep party and raid area auras off totems (#28856)
+- b5a1e2e: docs(Agents): Name sniffs by build only in SOURCE (#28853)
+- 358c7db: fix(DB/Instance): Check the raid leader for ICC heroic access (#28863)
 <!-- versions:end -->
 
 ---
