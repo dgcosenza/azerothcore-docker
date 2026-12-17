@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-05414bd] — 2026-12-17
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (05414bd)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 8d145b2 to 05414bd.
+  - 03e672b: fix(DB/Creature): Rebuild Ember Clutch from sniffs (#28851)
+  - d7ddd32: fix(DB/Creature): Rebuild Halgrind from sniffs (#28857)
+  - abbfe0f: fix(DB/Gameobject): Pool Spotted Hippogryph Down over all its spots (#28889)
+  - adc03c1: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (14 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:0c897a09678ffa0dd142adb3f2c739e296cc8385d046e40b8fc31a626b520df4` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-8d145b2] — 2026-12-14
 
 ### Automated Daily Build
