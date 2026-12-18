@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-ad589e5] — 2026-12-18
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (ad589e5)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 05414bd to ad589e5.
+  - 51653c2: fix(Core/Pet): Restore scaling auras on the temporary Raise Dead ghoul (#28909)
+  - ff8fb08: chore(DB): import pending files
+  - e495334: fix(Core/Chat): Keep racial languages in two side interaction chat (#28767)
+  - 497cedc: fix(Core/Loot): Hide quest items no master loot candidate can loot (#28897)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (14 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-05414bd] — 2026-12-17
 
 ### Automated Daily Build

@@ -58,26 +58,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (05414bd)` |
+| AzerothCore | `17.0.0-dev (ad589e5)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 201.1 MB` |
-| Last verified build (UTC) | `2026-12-17` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0c897a09678ffa0dd142adb3f2c739e296cc8385d046e40b8fc31a626b520df4` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0c897a09678ffa0dd142adb3f2c739e296cc8385d046e40b8fc31a626b520df4` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0c897a09678ffa0dd142adb3f2c739e296cc8385d046e40b8fc31a626b520df4` |
+| Uncompressed size (per arch) | `amd64: 201.3 MB` |
+| Last verified build (UTC) | `2026-12-18` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (14 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 8d145b2 to 05414bd.
-- 03e672b: fix(DB/Creature): Rebuild Ember Clutch from sniffs (#28851)
-- d7ddd32: fix(DB/Creature): Rebuild Halgrind from sniffs (#28857)
-- abbfe0f: fix(DB/Gameobject): Pool Spotted Hippogryph Down over all its spots (#28889)
-- adc03c1: chore(DB): import pending files
+- AzerothCore master advanced from 05414bd to ad589e5.
+- 51653c2: fix(Core/Pet): Restore scaling auras on the temporary Raise Dead ghoul (#28909)
+- ff8fb08: chore(DB): import pending files
+- e495334: fix(Core/Chat): Keep racial languages in two side interaction chat (#28767)
+- 497cedc: fix(Core/Loot): Hide quest items no master loot candidate can loot (#28897)
 <!-- versions:end -->
 
 ---
