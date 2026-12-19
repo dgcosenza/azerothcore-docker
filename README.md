@@ -58,26 +58,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (ad589e5)` |
+| AzerothCore | `17.0.0-dev (064a41b)` |
 | Modules | `mod-ale (a186f59)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 201.3 MB` |
-| Last verified build (UTC) | `2026-12-18` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:8e9dc106c3b9b6ab8b122eaf2dda3fee7557793987cc10611fbcce43f89db650` |
+| Uncompressed size (per arch) | `amd64: 201.4 MB` |
+| Last verified build (UTC) | `2026-12-19` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:d8fd8782add41bc24386eee933a40b5d20d6af9656e3b4d49f8b15f8f8c47138` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:d8fd8782add41bc24386eee933a40b5d20d6af9656e3b4d49f8b15f8f8c47138` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:d8fd8782add41bc24386eee933a40b5d20d6af9656e3b4d49f8b15f8f8c47138` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (14 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 05414bd to ad589e5.
-- 51653c2: fix(Core/Pet): Restore scaling auras on the temporary Raise Dead ghoul (#28909)
-- ff8fb08: chore(DB): import pending files
-- e495334: fix(Core/Chat): Keep racial languages in two side interaction chat (#28767)
-- 497cedc: fix(Core/Loot): Hide quest items no master loot candidate can loot (#28897)
+- AzerothCore master advanced from ad589e5 to 064a41b.
+- c5ded20: fix(DB/SAI): Let AV recruiters replace insignias (#28918)
+- 1f1f15c: chore(DB): import pending files
+- ef0e7fa: fix(DB/Loot): Add missing trash loot to Stoic Mammoth (#28912)
+- b953c9a: chore(DB): import pending files
 <!-- versions:end -->
 
 ---

@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-064a41b] — 2026-12-19
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (064a41b)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from ad589e5 to 064a41b.
+  - c5ded20: fix(DB/SAI): Let AV recruiters replace insignias (#28918)
+  - 1f1f15c: chore(DB): import pending files
+  - ef0e7fa: fix(DB/Loot): Add missing trash loot to Stoic Mammoth (#28912)
+  - b953c9a: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:d8fd8782add41bc24386eee933a40b5d20d6af9656e3b4d49f8b15f8f8c47138` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-ad589e5] — 2026-12-18
 
 ### Automated Daily Build
