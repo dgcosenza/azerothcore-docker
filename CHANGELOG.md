@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-be4c9c1] — 2026-12-20
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (be4c9c1)`, Modules `mod-ale (a186f59)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 064a41b to be4c9c1.
+  - d88c19c: fix(DB/SAI): Fuse Black Bloods of Draenor into a Draenor Blood Terror (#28910)
+  - 3cc5444: chore(DB): import pending files
+  - d5aac0f: fix(DB/Creature): IoC vehicles fire one missile at level 80 (#28869)
+  - 9ace27f: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:3f0c2c15e9762342325e4db775a5aa7ae28559c554d1842d044003a63463b82a` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-064a41b] — 2026-12-19
 
 ### Automated Daily Build
