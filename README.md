@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (be4c9c1)` |
-| Modules | `mod-ale (a186f59)` |
+| AzerothCore | `17.0.0-dev (21969f5)` |
+| Modules | `mod-ale (d7ebd23)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 202.2 MB` |
-| Last verified build (UTC) | `2026-12-20` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:3f0c2c15e9762342325e4db775a5aa7ae28559c554d1842d044003a63463b82a` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:3f0c2c15e9762342325e4db775a5aa7ae28559c554d1842d044003a63463b82a` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:3f0c2c15e9762342325e4db775a5aa7ae28559c554d1842d044003a63463b82a` |
+| Last verified build (UTC) | `2026-12-21` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 064a41b to be4c9c1.
-- d88c19c: fix(DB/SAI): Fuse Black Bloods of Draenor into a Draenor Blood Terror (#28910)
-- 3cc5444: chore(DB): import pending files
-- d5aac0f: fix(DB/Creature): IoC vehicles fire one missile at level 80 (#28869)
-- 9ace27f: chore(DB): import pending files
+- AzerothCore master advanced from be4c9c1 to 21969f5.
+- 7ee4e32: fix(Core/Spells): check the caster's bags for caster-targeted create-item effects (#29091)
+- 3eff8bc: fix(Scripts/EversongWoods): Teleport ghosts at Duskwither Spire orbs (#29089)
+- 82740d0: chore(DB): import pending files
+- c2e97bb: fix(Core/Spells): Send Raise Dead's cooldown event when its ghoul dies (#29092)
 <!-- versions:end -->
 
 ---

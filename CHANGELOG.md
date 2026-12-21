@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-21969f5] — 2026-12-21
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (21969f5)`, Modules `mod-ale (d7ebd23)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from be4c9c1 to 21969f5.
+  - 7ee4e32: fix(Core/Spells): check the caster's bags for caster-targeted create-item effects (#29091)
+  - 3eff8bc: fix(Scripts/EversongWoods): Teleport ghosts at Duskwither Spire orbs (#29089)
+  - 82740d0: chore(DB): import pending files
+  - c2e97bb: fix(Core/Spells): Send Raise Dead's cooldown event when its ghoul dies (#29092)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-be4c9c1] — 2026-12-20
 
 ### Automated Daily Build
