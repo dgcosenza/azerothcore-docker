@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (21969f5)` |
-| Modules | `mod-ale (d7ebd23)` |
+| AzerothCore | `17.0.0-dev (ccbd079)` |
+| Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 202.2 MB` |
-| Last verified build (UTC) | `2026-12-21` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:41593c1f29c0217fe26ff6b0d88f9b51ab245ebfdd7aa91b50b70f9666bbf6fa` |
+| Last verified build (UTC) | `2026-12-22` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from be4c9c1 to 21969f5.
-- 7ee4e32: fix(Core/Spells): check the caster's bags for caster-targeted create-item effects (#29091)
-- 3eff8bc: fix(Scripts/EversongWoods): Teleport ghosts at Duskwither Spire orbs (#29089)
-- 82740d0: chore(DB): import pending files
-- c2e97bb: fix(Core/Spells): Send Raise Dead's cooldown event when its ghoul dies (#29092)
+- AzerothCore master advanced from 21969f5 to ccbd079.
+- 79f6c35: chore(DB): import pending files
+- 2ff891b: fix(CI): Save ccache only from master builds (#28937)
+- 9c50e51: fix(Core/Spells): Remove the Death Knight Initiate duel aura on logout (#29114)
+- 0a1ed9c: fix(Core/Player): Refuse pending summons into a reset instance (#29113)
 <!-- versions:end -->
 
 ---
