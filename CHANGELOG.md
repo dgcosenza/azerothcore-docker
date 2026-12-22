@@ -7,20 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
-## [17.0.0-dev-ccbd079] — 2026-12-22
+## [17.0.0-dev-adf1c44] — 2026-12-22
 
 ### Automated Daily Build
-- Verified components: AzerothCore `17.0.0-dev (ccbd079)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: AzerothCore `17.0.0-dev (adf1c44)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
 - Upstream changes:
-  - AzerothCore master advanced from 21969f5 to ccbd079.
-  - 79f6c35: chore(DB): import pending files
-  - 2ff891b: fix(CI): Save ccache only from master builds (#28937)
-  - 9c50e51: fix(Core/Spells): Remove the Death Knight Initiate duel aura on logout (#29114)
-  - 0a1ed9c: fix(Core/Player): Refuse pending summons into a reset instance (#29113)
+  - AzerothCore master advanced from ccbd079 to adf1c44.
+  - 9cc3868: fix(Core/Spells): Keep active auras when a cast is DR immune (#29127)
+  - c34a821: fix(Core/Warden): Judge results after a timing failure, check lengths (#29122)
+  - 08d517d: fix(Core/Items): Require a banker for bank items, a vendor for refunds (#29119)
+  - 2c3fb19: fix(Core/Gossip): Check the menu id and option cost before scripts run (#29118)
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [17.0.0-dev-21969f5] — 2026-12-21

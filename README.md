@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (ccbd079)` |
+| AzerothCore | `17.0.0-dev (adf1c44)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 202.2 MB` |
+| Uncompressed size (per arch) | `amd64: 202.0 MB` |
 | Last verified build (UTC) | `2026-12-22` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:93c33aa8133a728115b7ee4549e2fda304141a3ad79b586b68e8d7e412fdd616` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 21969f5 to ccbd079.
-- 79f6c35: chore(DB): import pending files
-- 2ff891b: fix(CI): Save ccache only from master builds (#28937)
-- 9c50e51: fix(Core/Spells): Remove the Death Knight Initiate duel aura on logout (#29114)
-- 0a1ed9c: fix(Core/Player): Refuse pending summons into a reset instance (#29113)
+- AzerothCore master advanced from ccbd079 to adf1c44.
+- 9cc3868: fix(Core/Spells): Keep active auras when a cast is DR immune (#29127)
+- c34a821: fix(Core/Warden): Judge results after a timing failure, check lengths (#29122)
+- 08d517d: fix(Core/Items): Require a banker for bank items, a vendor for refunds (#29119)
+- 2c3fb19: fix(Core/Gossip): Check the menu id and option cost before scripts run (#29118)
 <!-- versions:end -->
 
 ---
