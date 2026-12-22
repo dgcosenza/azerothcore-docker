@@ -2,12 +2,25 @@ name: Daily AzerothCore images
 
 on:
   schedule:
-    # Daily rebuild at 05:25 UTC to pick up Debian 13 (trixie) security updates
+    # Daily rebuild at 05:13 UTC to pick up Debian 13 (trixie) security updates
     # and new AzerothCore master commits.
-    - cron: '25 5 * * *'
+    - cron: '13 5 * * *'
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
+      - 'SECURITY.md'
+      - 'RETENTION.md'
+      - 'LICENSE'
+      - 'CHANGELOG.md'
+      - 'docs/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/gitleaks.yml'
+      - '.github/workflows/public-check.yml'
+      - '.github/workflows/scorecard.yml'
+      - '.github/workflows/static-security.yml'
+      - '.github/workflows/retention.yml'
   pull_request:
     branches:
       - main
@@ -222,6 +235,9 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: |
+            image=mirror.gcr.io/moby/buildkit:buildx-stable-1
 
       - name: Build authserver (${{ matrix.platform }}, primes shared C++ build stage)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -600,6 +616,9 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: |
+            image=mirror.gcr.io/moby/buildkit:buildx-stable-1
 
       - name: Install verified crane
         shell: bash
@@ -652,12 +671,33 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
-          cosign_retry() {
-            local _a
-            for _a in 1 2 3; do
+          registry_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
               "$@" && return 0
-              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
-              sleep 5
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "registry op attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
+            done
+            return 1
+          }
+          cosign_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
+              "$@" && return 0
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "cosign attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
             done
             return 1
           }
@@ -670,12 +710,12 @@ jobs:
             DIG_AMD64="$(jq -r --arg t "$t" '.digests[$t]' .ci-in/arch-artifacts-amd64/arch-meta-amd64.json)"
             test -n "$DIG_AMD64"
 
-            crane tag "ghcr.io/${IMG}@${DIG_AMD64}" "${SHA_TAG}"
-            IDX="$(crane digest "ghcr.io/${IMG}:${SHA_TAG}")"
+            registry_retry crane tag "ghcr.io/${IMG}@${DIG_AMD64}" "${SHA_TAG}"
+            IDX="$(registry_retry crane digest "ghcr.io/${IMG}:${SHA_TAG}")"
             REGISTRIES=("ghcr.io/${IMG}")
             if [ "$HUB_ENABLED" = "true" ]; then
-              crane copy "ghcr.io/${IMG}@${IDX}" "index.docker.io/${IMG}:${SHA_TAG}"
-              HUB_IDX="$(crane digest "index.docker.io/${IMG}:${SHA_TAG}")"
+              registry_retry crane copy "ghcr.io/${IMG}@${IDX}" "index.docker.io/${IMG}:${SHA_TAG}"
+              HUB_IDX="$(registry_retry crane digest "index.docker.io/${IMG}:${SHA_TAG}")"
               test "$HUB_IDX" = "$IDX"
               REGISTRIES+=("index.docker.io/${IMG}")
             fi
@@ -749,12 +789,33 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
-          cosign_retry() {
-            local _a
-            for _a in 1 2 3; do
+          registry_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
               "$@" && return 0
-              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
-              sleep 5
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "registry op attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
+            done
+            return 1
+          }
+          cosign_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
+              "$@" && return 0
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "cosign attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
             done
             return 1
           }
@@ -770,14 +831,14 @@ jobs:
               cosign_retry cosign verify --certificate-identity-regexp="${CERT_RE}" --certificate-oidc-issuer="${OIDC_ISSUER}" "index.docker.io/${img}@${idx}" >/dev/null
             fi
             for tag in "${TAGS[@]}"; do
-              crane tag "ghcr.io/${img}@${idx}" "$tag"
+              registry_retry crane tag "ghcr.io/${img}@${idx}" "$tag"
             done
-            test "$(crane digest "ghcr.io/${img}:latest")" = "${idx}"
+            test "$(registry_retry crane digest "ghcr.io/${img}:latest")" = "${idx}"
             if [ "$HUB_ENABLED" = "true" ]; then
               for tag in "${TAGS[@]}"; do
-                crane tag "index.docker.io/${img}@${idx}" "$tag"
+                registry_retry crane tag "index.docker.io/${img}@${idx}" "$tag"
               done
-              test "$(crane digest "index.docker.io/${img}:latest")" = "${idx}"
+              test "$(registry_retry crane digest "index.docker.io/${img}:latest")" = "${idx}"
             fi
           }
           promote_one authserver "$AUTH_IDX"
