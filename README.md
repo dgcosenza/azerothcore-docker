@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (adf1c44)` |
+| AzerothCore | `17.0.0-dev (7c830e6)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 202.0 MB` |
-| Last verified build (UTC) | `2026-12-22` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:dd312b2f04c92d1ee77fa0441da51eb55b1b3efca4f5c1b41dd21a6cfc3a96e7` |
+| Uncompressed size (per arch) | `amd64: 202.2 MB` |
+| Last verified build (UTC) | `2026-12-23` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from ccbd079 to adf1c44.
-- 9cc3868: fix(Core/Spells): Keep active auras when a cast is DR immune (#29127)
-- c34a821: fix(Core/Warden): Judge results after a timing failure, check lengths (#29122)
-- 08d517d: fix(Core/Items): Require a banker for bank items, a vendor for refunds (#29119)
-- 2c3fb19: fix(Core/Gossip): Check the menu id and option cost before scripts run (#29118)
+- AzerothCore master advanced from adf1c44 to 7c830e6.
+- 238c104: chore(DB): import pending files
+- 48f686b: fix(Scripts/ICC): Use sniffed speeds for Val'kyr Shadowguard (#29103)
+- 2c69e58: chore(DB): import pending files
+- 2fa6180: fix(Core/Events): Spawn event objects in open instances, fix ZG rotation (#29074)
 <!-- versions:end -->
 
 ---
