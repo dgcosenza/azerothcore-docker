@@ -7,19 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
-## [17.0.0-dev-31a3a34] — 2026-12-23
+## [17.0.0-dev-4280513] — 2026-12-23
 
 ### Automated Daily Build
-- Verified components: AzerothCore `17.0.0-dev (31a3a34)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: AzerothCore `17.0.0-dev (4280513)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
 - Upstream changes:
-  - AzerothCore master advanced from 7c830e6 to 31a3a34.
-  - 1556d4f: fix(Core/Spells): Allow Fel Intelligence to autocast with stronger buffs (#29183)
-  - 187b923: fix(DB/Spells): Let spell damage proc Owlkin Frenzy (#29185)
-  - fe72fca: fix(Core/Pet): Send cooldowns and modes with possess and charm bars (#29181)
-  - f6cb073: chore(DB): import pending files
+  - AzerothCore master advanced from 31a3a34 to 4280513.
+  - 4280513: refactor(Core/Misc): Fix MSVC conversion warnings (#29161)
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:21cdac805f1dfefa4f2b7c4a4e65e9c3f99d7267622a155ae637284de4d8ba24` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:00bd70dab9a320dd468d151a592c29c91e4a3e644b26e3304746b811f36c3264` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [17.0.0-dev-adf1c44] — 2026-12-22
