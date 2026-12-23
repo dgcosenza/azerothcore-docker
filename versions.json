@@ -4,9 +4,9 @@
   "upstream_license": "GPL-2.0-only",
   "packaging_license": "MIT",
   "upstream_version": "17.0.0-dev",
-  "upstream_commit": "7c830e60a03ba65eb13b4cf6542f3de476f7d049",
+  "upstream_commit": "31a3a34038ccdb7b32973710d995d2a3b6df04a8",
   "mod_ale_commit": "17cbb996761131967c981db78fe3b4db1608d609",
-  "changelog_version": "17.0.0-dev-7c830e6",
+  "changelog_version": "17.0.0-dev-31a3a34",
   "architectures": [
     "linux/amd64"
   ],
@@ -16,24 +16,24 @@
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "AzerothCore": "17.0.0-dev (7c830e6)",
+    "AzerothCore": "17.0.0-dev (31a3a34)",
     "Modules": "mod-ale (17cbb99)",
     "Targets": "authserver, worldserver, db-import",
     "MySQL Client": "Oracle MySQL 8.4 LTS",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "target_digests": {
-    "authserver": "sha256:d212b471ae6f67f68e1b3f91e8428641ee954a7bb04e02519bb9921cba3e37c0",
-    "worldserver": "dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a",
-    "db-import": "sha256:864bed35469602e13b065076e051afa59638186e5cf66d7470618d33fb128daa"
+    "authserver": "sha256:22c7acc3f56603c97a471f1e5344b454a398f8f468e9f2405440c57160c0d778",
+    "worldserver": "dgcosenza/ac-wotlk-worldserver@sha256:21cdac805f1dfefa4f2b7c4a4e65e9c3f99d7267622a155ae637284de4d8ba24",
+    "db-import": "sha256:f771424bd72435dc39354f631150e5606108054df587e59d49c8702c231797c0"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
   "build_date": "2026-12-23",
-  "built_at_utc": "2026-12-23T03:55:48Z",
-  "image_digest": "dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a",
-  "ghcr_digest": "ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a",
+  "built_at_utc": "2026-12-23T12:13:31Z",
+  "image_digest": "dgcosenza/ac-wotlk-worldserver@sha256:21cdac805f1dfefa4f2b7c4a4e65e9c3f99d7267622a155ae637284de4d8ba24",
+  "ghcr_digest": "ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:21cdac805f1dfefa4f2b7c4a4e65e9c3f99d7267622a155ae637284de4d8ba24",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",

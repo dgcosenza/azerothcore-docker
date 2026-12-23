@@ -7,20 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
-## [17.0.0-dev-7c830e6] — 2026-12-23
+## [17.0.0-dev-31a3a34] — 2026-12-23
 
 ### Automated Daily Build
-- Verified components: AzerothCore `17.0.0-dev (7c830e6)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: AzerothCore `17.0.0-dev (31a3a34)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
 - Upstream changes:
-  - AzerothCore master advanced from adf1c44 to 7c830e6.
-  - 238c104: chore(DB): import pending files
-  - 48f686b: fix(Scripts/ICC): Use sniffed speeds for Val'kyr Shadowguard (#29103)
-  - 2c69e58: chore(DB): import pending files
-  - 2fa6180: fix(Core/Events): Spawn event objects in open instances, fix ZG rotation (#29074)
+  - AzerothCore master advanced from 7c830e6 to 31a3a34.
+  - 1556d4f: fix(Core/Spells): Allow Fel Intelligence to autocast with stronger buffs (#29183)
+  - 187b923: fix(DB/Spells): Let spell damage proc Owlkin Frenzy (#29185)
+  - fe72fca: fix(Core/Pet): Send cooldowns and modes with possess and charm bars (#29181)
+  - f6cb073: chore(DB): import pending files
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:0aac1893a4d41d8b969b50b8ef0ee94e69d7a30c803bc6f15b59747dd686956a` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:21cdac805f1dfefa4f2b7c4a4e65e9c3f99d7267622a155ae637284de4d8ba24` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [17.0.0-dev-adf1c44] — 2026-12-22
