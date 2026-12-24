@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-f8e991b] — 2026-12-24
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (f8e991b)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 4280513 to f8e991b.
+  - a94cd81: perf(Core/Combat): Check for an empty threat list on the member map (#29199)
+  - 5d2ef74: perf(Core/Scripts): Skip the script lookup for objects without a script (#29202)
+  - f8e991b: fix(Core/Loot): Destroy containers after their last item is taken (#29198)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-4280513] — 2026-12-23
 
 ### Automated Daily Build

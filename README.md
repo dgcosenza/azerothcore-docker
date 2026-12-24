@@ -59,23 +59,25 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (4280513)` |
+| AzerothCore | `17.0.0-dev (f8e991b)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 202.2 MB` |
-| Last verified build (UTC) | `2026-12-23` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:00bd70dab9a320dd468d151a592c29c91e4a3e644b26e3304746b811f36c3264` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:00bd70dab9a320dd468d151a592c29c91e4a3e644b26e3304746b811f36c3264` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:00bd70dab9a320dd468d151a592c29c91e4a3e644b26e3304746b811f36c3264` |
+| Last verified build (UTC) | `2026-12-24` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 31a3a34 to 4280513.
-- 4280513: refactor(Core/Misc): Fix MSVC conversion warnings (#29161)
+- AzerothCore master advanced from 4280513 to f8e991b.
+- a94cd81: perf(Core/Combat): Check for an empty threat list on the member map (#29199)
+- 5d2ef74: perf(Core/Scripts): Skip the script lookup for objects without a script (#29202)
+- f8e991b: fix(Core/Loot): Destroy containers after their last item is taken (#29198)
 <!-- versions:end -->
 
 ---
