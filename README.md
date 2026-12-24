@@ -59,25 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (f8e991b)` |
+| AzerothCore | `17.0.0-dev (5f9a610)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 202.2 MB` |
+| Uncompressed size (per arch) | `amd64: 202.3 MB` |
 | Last verified build (UTC) | `2026-12-24` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:d5371a3f23976cdf64070dd320ac9c6a0d789dda49686ffad7fea4fbb588f61a` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:5cdd3d6856cf5145e7454491a6df9c6cd9a668621b09454c409161269f44fece` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:5cdd3d6856cf5145e7454491a6df9c6cd9a668621b09454c409161269f44fece` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:5cdd3d6856cf5145e7454491a6df9c6cd9a668621b09454c409161269f44fece` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 4280513 to f8e991b.
-- a94cd81: perf(Core/Combat): Check for an empty threat list on the member map (#29199)
-- 5d2ef74: perf(Core/Scripts): Skip the script lookup for objects without a script (#29202)
-- f8e991b: fix(Core/Loot): Destroy containers after their last item is taken (#29198)
+- AzerothCore master advanced from f8e991b to 5f9a610.
+- 9ca73b2: fix(Scripts/Pet): Correct Ebon Gargoyle departure flight (#29084)
+- 0c624c4: chore(DB): import pending files
+- 4902d33: fix(DB/CreatureText): Stop Sartharion from spamming his Lava Strike yells (#29170)
+- e2bb2b6: chore(DB): import pending files
 <!-- versions:end -->
 
 ---
