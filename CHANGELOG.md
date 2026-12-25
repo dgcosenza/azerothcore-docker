@@ -7,20 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
-## [17.0.0-dev-fd78439] — 2026-12-25
+## [17.0.0-dev-c98c52b] — 2026-12-25
 
 ### Automated Daily Build
-- Verified components: AzerothCore `17.0.0-dev (fd78439)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: AzerothCore `17.0.0-dev (c98c52b)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
 - Upstream changes:
-  - AzerothCore master advanced from 5f9a610 to fd78439.
-  - ee3bbcc: chore(DB): import pending files
-  - 9db0424: fix(Core/Movement): Relay falls of flyers and turns of rooted vehicles (#29273)
-  - 3cd5b4f: fix(Core/GameObject): Show the impact effect of hits on buildings (#29271)
-  - 8e42394: fix(Core/Movement): Finish taxi flights at the landing (#29276)
+  - AzerothCore master advanced from fd78439 to c98c52b.
+  - 78c94d1: refactor(Core/Threading): Skip redundant LockedQueue locks when empty (#29291)
+  - 2a3b0e0: refactor(Core/Packets): Use geometric growth in ByteBuffer::append (#29294)
+  - 6c7b232: fix(Core/Quests): Fix quest failure, escort popups and spell quests (#29293)
+  - 878551d: fix(Core/Loot): Count items another group is rolling for (#29282)
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:a9d41df5e3dfd47c35137bfcf0269bfc611ed42b6ebad29a5af98d5475ceee7b` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:b4b9c7113f4b5c487afd93231d367843552e017658889366fef556be080aab62` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [17.0.0-dev-5f9a610] — 2026-12-24
