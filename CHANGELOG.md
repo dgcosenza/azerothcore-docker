@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-8a90409] — 2026-12-26
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (8a90409)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from c98c52b to 8a90409.
+  - c7f4802: chore(DB): import pending files
+  - be0162e: fix(Core/Spells): Apply percent cooldown modifiers after flat ones (#29305)
+  - 7eafcc9: fix(Core/Pet): Cast area pet spells and answer spells without a target (#29303)
+  - 7769701: fix(Core/Summons): Link the companion by its summon slot (#29307)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-c98c52b] — 2026-12-25
 
 ### Automated Daily Build

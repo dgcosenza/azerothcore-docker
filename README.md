@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (c98c52b)` |
+| AzerothCore | `17.0.0-dev (8a90409)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 202.6 MB` |
-| Last verified build (UTC) | `2026-12-25` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:b4b9c7113f4b5c487afd93231d367843552e017658889366fef556be080aab62` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:b4b9c7113f4b5c487afd93231d367843552e017658889366fef556be080aab62` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:b4b9c7113f4b5c487afd93231d367843552e017658889366fef556be080aab62` |
+| Uncompressed size (per arch) | `amd64: 203.1 MB` |
+| Last verified build (UTC) | `2026-12-26` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from fd78439 to c98c52b.
-- 78c94d1: refactor(Core/Threading): Skip redundant LockedQueue locks when empty (#29291)
-- 2a3b0e0: refactor(Core/Packets): Use geometric growth in ByteBuffer::append (#29294)
-- 6c7b232: fix(Core/Quests): Fix quest failure, escort popups and spell quests (#29293)
-- 878551d: fix(Core/Loot): Count items another group is rolling for (#29282)
+- AzerothCore master advanced from c98c52b to 8a90409.
+- c7f4802: chore(DB): import pending files
+- be0162e: fix(Core/Spells): Apply percent cooldown modifiers after flat ones (#29305)
+- 7eafcc9: fix(Core/Pet): Cast area pet spells and answer spells without a target (#29303)
+- 7769701: fix(Core/Summons): Link the companion by its summon slot (#29307)
 <!-- versions:end -->
 
 ---
