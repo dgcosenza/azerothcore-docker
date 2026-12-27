@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-5b46939] — 2026-12-27
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (5b46939)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 8a90409 to 5b46939.
+  - 0098cea: fix(Scripts/World): Cast healthstones from the Soulwell itself (#29362)
+  - 3728aaf: fix(Core/Spells): Clear the client's GCD under .cheat cooldown (#29371)
+  - 972c41f: fix(Core/Spells): Cancel growth effects that do not fit (#29374)
+  - 440a5ae: perf(DB/Characters): Index the PvP stats and arena log tables (#29402)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-8a90409] — 2026-12-26
 
 ### Automated Daily Build

@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (8a90409)` |
+| AzerothCore | `17.0.0-dev (5b46939)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 203.1 MB` |
-| Last verified build (UTC) | `2026-12-26` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0a5d510dfd05bca0d54af0db6db360023443ce4a0bc669330f6bfac2afa6c139` |
+| Uncompressed size (per arch) | `amd64: 203.7 MB` |
+| Last verified build (UTC) | `2026-12-27` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from c98c52b to 8a90409.
-- c7f4802: chore(DB): import pending files
-- be0162e: fix(Core/Spells): Apply percent cooldown modifiers after flat ones (#29305)
-- 7eafcc9: fix(Core/Pet): Cast area pet spells and answer spells without a target (#29303)
-- 7769701: fix(Core/Summons): Link the companion by its summon slot (#29307)
+- AzerothCore master advanced from 8a90409 to 5b46939.
+- 0098cea: fix(Scripts/World): Cast healthstones from the Soulwell itself (#29362)
+- 3728aaf: fix(Core/Spells): Clear the client's GCD under .cheat cooldown (#29371)
+- 972c41f: fix(Core/Spells): Cancel growth effects that do not fit (#29374)
+- 440a5ae: perf(DB/Characters): Index the PvP stats and arena log tables (#29402)
 <!-- versions:end -->
 
 ---
