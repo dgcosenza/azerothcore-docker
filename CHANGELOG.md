@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-7dba05d] — 2026-12-28
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (7dba05d)`, Modules `mod-ale (17cbb99)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 5b46939 to 7dba05d.
+  - 88c353a: fix(Core/Spells): Let weapon procs without a set rate follow abilities (#29488)
+  - 4d48097: fix(Scripts/Items): Let Death Knight strikes proc Shadowmourne (#29484)
+  - e1c1bc6: fix(Core/Guild): Show a new guild name and tabard without a relog (#29483)
+  - 0c71169: fix(Core/Graveyard): Use the graveyards of single areas (#29460)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-5b46939] — 2026-12-27
 
 ### Automated Daily Build

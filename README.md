@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (5b46939)` |
+| AzerothCore | `17.0.0-dev (7dba05d)` |
 | Modules | `mod-ale (17cbb99)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 203.7 MB` |
-| Last verified build (UTC) | `2026-12-27` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:d9fb2869650a9aea50692074dfb8bc24b037536fb972b0ae089085550b95bdaa` |
+| Uncompressed size (per arch) | `amd64: 203.0 MB` |
+| Last verified build (UTC) | `2026-12-28` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 8a90409 to 5b46939.
-- 0098cea: fix(Scripts/World): Cast healthstones from the Soulwell itself (#29362)
-- 3728aaf: fix(Core/Spells): Clear the client's GCD under .cheat cooldown (#29371)
-- 972c41f: fix(Core/Spells): Cancel growth effects that do not fit (#29374)
-- 440a5ae: perf(DB/Characters): Index the PvP stats and arena log tables (#29402)
+- AzerothCore master advanced from 5b46939 to 7dba05d.
+- 88c353a: fix(Core/Spells): Let weapon procs without a set rate follow abilities (#29488)
+- 4d48097: fix(Scripts/Items): Let Death Knight strikes proc Shadowmourne (#29484)
+- e1c1bc6: fix(Core/Guild): Show a new guild name and tabard without a relog (#29483)
+- 0c71169: fix(Core/Graveyard): Use the graveyards of single areas (#29460)
 <!-- versions:end -->
 
 ---
