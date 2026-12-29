@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (7dba05d)` |
-| Modules | `mod-ale (17cbb99)` |
+| AzerothCore | `17.0.0-dev (61e466c)` |
+| Modules | `mod-ale (1e15a07)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 203.0 MB` |
-| Last verified build (UTC) | `2026-12-28` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:40d8d79f61c9267cb817c473c811bad53a116f621b9c4b2ce725d74ada6d6edf` |
+| Uncompressed size (per arch) | `amd64: 178.3 MB` |
+| Last verified build (UTC) | `2026-12-29` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 5b46939 to 7dba05d.
-- 88c353a: fix(Core/Spells): Let weapon procs without a set rate follow abilities (#29488)
-- 4d48097: fix(Scripts/Items): Let Death Knight strikes proc Shadowmourne (#29484)
-- e1c1bc6: fix(Core/Guild): Show a new guild name and tabard without a relog (#29483)
-- 0c71169: fix(Core/Graveyard): Use the graveyards of single areas (#29460)
+- AzerothCore master advanced from 7dba05d to 61e466c.
+- ba7d6fd: fix(DB/Vendor): Restock the Halaa weapons in 30 minutes (#29523)
+- 770b955: fix(DB/Creature): Complete the arena vendors of Seasons 6 to 8 (#29466)
+- b5be2c4: fix(Core/Movement): Replace waypoint paths safely on reload (#29513)
+- 1fe9bc2: fix(DB/SAI): Let Alterac Valley creatures use their abilities (#29434)
 <!-- versions:end -->
 
 ---

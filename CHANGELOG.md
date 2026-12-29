@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-61e466c] — 2026-12-29
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (61e466c)`, Modules `mod-ale (1e15a07)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 7dba05d to 61e466c.
+  - ba7d6fd: fix(DB/Vendor): Restock the Halaa weapons in 30 minutes (#29523)
+  - 770b955: fix(DB/Creature): Complete the arena vendors of Seasons 6 to 8 (#29466)
+  - b5be2c4: fix(Core/Movement): Replace waypoint paths safely on reload (#29513)
+  - 1fe9bc2: fix(DB/SAI): Let Alterac Valley creatures use their abilities (#29434)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-7dba05d] — 2026-12-28
 
 ### Automated Daily Build
