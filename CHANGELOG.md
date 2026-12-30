@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-2073390] — 2026-12-30
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (2073390)`, Modules `mod-ale (1e15a07)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 61e466c to 2073390.
+  - ce71161: fix(Core/Quests): Limit quest reputation to the factions of the quest (#29618)
+  - 72e821d: fix(DB/SmartAI): Unlock statue when Atoph is gone (#29539)
+  - bc84c0b: chore(DB): import pending files
+  - b41f10d: fix(Core/Pets): Let mounted hunters use the stable (#29626)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-61e466c] — 2026-12-29
 
 ### Automated Daily Build

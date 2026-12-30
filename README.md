@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (61e466c)` |
+| AzerothCore | `17.0.0-dev (2073390)` |
 | Modules | `mod-ale (1e15a07)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 178.3 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:09426d67d78c9cb73c87bc8572a355188971709b2d80e8ff1ab9a406c57b56db` |
+| Uncompressed size (per arch) | `amd64: 178.4 MB` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 7dba05d to 61e466c.
-- ba7d6fd: fix(DB/Vendor): Restock the Halaa weapons in 30 minutes (#29523)
-- 770b955: fix(DB/Creature): Complete the arena vendors of Seasons 6 to 8 (#29466)
-- b5be2c4: fix(Core/Movement): Replace waypoint paths safely on reload (#29513)
-- 1fe9bc2: fix(DB/SAI): Let Alterac Valley creatures use their abilities (#29434)
+- AzerothCore master advanced from 61e466c to 2073390.
+- ce71161: fix(Core/Quests): Limit quest reputation to the factions of the quest (#29618)
+- 72e821d: fix(DB/SmartAI): Unlock statue when Atoph is gone (#29539)
+- bc84c0b: chore(DB): import pending files
+- b41f10d: fix(Core/Pets): Let mounted hunters use the stable (#29626)
 <!-- versions:end -->
 
 ---
