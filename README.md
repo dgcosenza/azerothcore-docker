@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (2073390)` |
-| Modules | `mod-ale (1e15a07)` |
+| AzerothCore | `17.0.0-dev (c030748)` |
+| Modules | `mod-ale (279d095)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 178.4 MB` |
-| Last verified build (UTC) | `2026-12-30` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:ca09a00d2313999eb114580d42c3caf13009a33798639988ef960be86f9dd606` |
+| Uncompressed size (per arch) | `amd64: 178.8 MB` |
+| Last verified build (UTC) | `2026-12-31` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (19 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (20 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 61e466c to 2073390.
-- ce71161: fix(Core/Quests): Limit quest reputation to the factions of the quest (#29618)
-- 72e821d: fix(DB/SmartAI): Unlock statue when Atoph is gone (#29539)
-- bc84c0b: chore(DB): import pending files
-- b41f10d: fix(Core/Pets): Let mounted hunters use the stable (#29626)
+- AzerothCore master advanced from 2073390 to c030748.
+- 1cf4830: fix(Scripts/Quest): Make demon Varedis immune until the book is used (#29653)
+- ec816d9: chore(CI): Stop hung jobs from holding a runner for 6 hours (#29143)
+- 5243c78: docs(Agents): Require changelogs for breaking changes (#29711)
+- e5d5560: chore(DB): import pending files
 <!-- versions:end -->
 
 ---

@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-c030748] — 2026-12-31
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (c030748)`, Modules `mod-ale (279d095)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from 2073390 to c030748.
+  - 1cf4830: fix(Scripts/Quest): Make demon Varedis immune until the book is used (#29653)
+  - ec816d9: chore(CI): Stop hung jobs from holding a runner for 6 hours (#29143)
+  - 5243c78: docs(Agents): Require changelogs for breaking changes (#29711)
+  - e5d5560: chore(DB): import pending files
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (20 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-2073390] — 2026-12-30
 
 ### Automated Daily Build
