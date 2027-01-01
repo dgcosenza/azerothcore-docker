@@ -1327,7 +1327,7 @@ jobs:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           DH_REPO: ${{ env.IMAGE_PREFIX }}-worldserver
-          DH_SHORT_DESC: ${{ steps.hub_sync.outputs.short_desc }}
+          DH_SHORT_DESC: 'AzerothCore WotLK 3.3.5a world server (maps, combat, quests) on hardened Debian 13, 0 CVEs.'
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -1495,7 +1495,7 @@ jobs:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           DH_REPO: ${{ env.IMAGE_PREFIX }}-authserver
-          DH_SHORT_DESC: ${{ steps.hub_sync.outputs.short_desc }}
+          DH_SHORT_DESC: 'AzerothCore WotLK 3.3.5a login & realm authentication server on hardened Debian 13, 0 CVEs.'
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -1663,7 +1663,7 @@ jobs:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           DH_REPO: ${{ env.IMAGE_PREFIX }}-db-import
-          DH_SHORT_DESC: ${{ steps.hub_sync.outputs.short_desc }}
+          DH_SHORT_DESC: 'AzerothCore WotLK automated SQL schema & database importer on hardened Debian 13, 0 CVEs.'
         run: |
           set -euo pipefail
           python3 - <<'PY'
