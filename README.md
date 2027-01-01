@@ -59,26 +59,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (c030748)` |
+| AzerothCore | `17.0.0-dev (f22d734)` |
 | Modules | `mod-ale (279d095)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per arch) | `amd64: 178.8 MB` |
-| Last verified build (UTC) | `2026-12-31` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:0e166af907ea7efd3bae482153ed34d724caab428cb6d478b0b44e578ffcf292` |
+| Last verified build (UTC) | `2027-01-01` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (20 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from 2073390 to c030748.
-- 1cf4830: fix(Scripts/Quest): Make demon Varedis immune until the book is used (#29653)
-- ec816d9: chore(CI): Stop hung jobs from holding a runner for 6 hours (#29143)
-- 5243c78: docs(Agents): Require changelogs for breaking changes (#29711)
-- e5d5560: chore(DB): import pending files
+- AzerothCore master advanced from c030748 to f22d734.
+- bc30ff1: fix(DB/Locales): Correct Korean acore_string argument slots (#29703)
+- 1fa4673: chore(DB): import pending files
+- 011668a: refactor(Core/Server): Drop AccountMgr.h from WorldSession.h (#29698)
+- cb20a67: feat(Core/Scripting): Add PlayerScript hook OnPlayerCanConsumeAmmo (#29620)
 <!-- versions:end -->
 
 ---

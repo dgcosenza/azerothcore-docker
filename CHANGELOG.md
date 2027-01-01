@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-f22d734] — 2027-01-01
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (f22d734)`, Modules `mod-ale (279d095)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from c030748 to f22d734.
+  - bc30ff1: fix(DB/Locales): Correct Korean acore_string argument slots (#29703)
+  - 1fa4673: chore(DB): import pending files
+  - 011668a: refactor(Core/Server): Drop AccountMgr.h from WorldSession.h (#29698)
+  - cb20a67: feat(Core/Scripting): Add PlayerScript hook OnPlayerCanConsumeAmmo (#29620)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (20 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-c030748] — 2026-12-31
 
 ### Automated Daily Build
