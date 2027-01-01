@@ -1,4 +1,4 @@
-# AzerothCore WotLK — Debian 13 (trixie-slim) Images
+# AzerothCore WotLK - Debian 13 (trixie-slim) Images
 
 [![Daily CI](https://github.com/dgcosenza/azerothcore-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/azerothcore-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/azerothcore-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/azerothcore-docker/actions/workflows/scorecard.yml)
@@ -30,6 +30,12 @@
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/azerothcore-docker?logo=github)](https://github.com/dgcosenza/azerothcore-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
+
+> **What it is for (Gaming & Retro):** Open-source World of Warcraft: Wrath of the Lich King (3.3.5a) private game server suite split into world simulation, account authentication, and automated SQL database initialization containers.
+>
+> - **`ac-wotlk-worldserver`:** Main AzerothCore WotLK 3.3.5a world simulation daemon handling maps, combat, NPCs, quests, instances, and live player connections.
+> - **`ac-wotlk-authserver`:** AzerothCore WotLK 3.3.5a login and realm-list authentication server handling player accounts, SRP6 logins, and realm routing.
+> - **`ac-wotlk-db-import`:** One-shot AzerothCore WotLK database initializer that imports and updates auth, characters, and world SQL schemas automatically.
 
 Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`, and `db-import`) compiled with Clang/Ninja on **Debian 13 (`trixie-slim`)**, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -97,7 +103,7 @@ Each of the three repositories (`ac-wotlk-worldserver`, `ac-wotlk-authserver`, `
 | `<version>` (e.g. `17.0.0-dev`) | Moving | Latest verified Debian 13 build tracking upstream `master`. |
 | `latest` | Moving | Latest verified build. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin all three services by matching digest from the same build run so `db-import`, `authserver`, and `worldserver` stay schema-aligned:
 
@@ -156,7 +162,7 @@ All upstream `AC_*` configuration overrides (e.g., `AC_LOGIN_DATABASE_INFO`, `AC
 1. Dump all AzerothCore databases (`acore_auth`, `acore_world`, `acore_characters`) and back up `/azerothcore/env/dist/etc` volumes before changing any image.
 2. Tag outgoing images for rollback (`local/acore-rollback:<date>`).
 3. Update `ac-db-import`, `ac-authserver`, and `ac-worldserver` to matching digests from the same build run.
-4. Recreate one service at a time (`docker compose run --rm ac-db-import`, then `docker compose up -d --no-deps ac-authserver`, then `docker compose up -d --no-deps ac-worldserver`) — **never** `docker compose down` or `-V`.
+4. Recreate one service at a time (`docker compose run --rm ac-db-import`, then `docker compose up -d --no-deps ac-authserver`, then `docker compose up -d --no-deps ac-worldserver`) - **never** `docker compose down` or `-V`.
 
 ---
 
@@ -258,7 +264,7 @@ done
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/azerothcore-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — AzerothCore WotLK (`azerothcore/azerothcore-wotlk`) (`upstream: GPL-2.0-only`):** AzerothCore WotLK is licensed under the [GNU General Public License v2.0 (`GPL-2.0-only`)](https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE).
+- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/azerothcore-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - AzerothCore WotLK (`azerothcore/azerothcore-wotlk`) (`upstream: GPL-2.0-only`):** AzerothCore WotLK is licensed under the [GNU General Public License v2.0 (`GPL-2.0-only`)](https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE).
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/azerothcore-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/azerothcore-docker/blob/main/CHANGELOG.md).
