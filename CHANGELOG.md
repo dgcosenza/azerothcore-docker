@@ -7,6 +7,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [17.0.0-dev-501c0ac] — 2027-01-02
+
+### Automated Daily Build
+- Verified components: AzerothCore `17.0.0-dev (501c0ac)`, Modules `mod-ale (279d095)`, Targets `authserver, worldserver, db-import`, MySQL Client `Oracle MySQL 8.4 LTS`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - AzerothCore master advanced from f22d734 to 501c0ac.
+  - 8f2d891: fix(Core/Groups): Show group members in battlegrounds correctly (#29833)
+  - b7818cf: chore(DB): import pending files
+  - 48f8ea4: fix(Core/Items): Check bank and trade when socketing gems (#29848)
+  - f2858df: feat(Scripts/Commands): Add .go gameobject name (#29825)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (20 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/ac-wotlk-worldserver@sha256:a85de080fc718a2fa2bf216c71e649819d7f080671905033efca743d5b57ddf1` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [17.0.0-dev-f22d734] — 2027-01-01
 
 ### Automated Daily Build

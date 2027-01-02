@@ -65,26 +65,26 @@ Source-built **AzerothCore WotLK** container images (`authserver`, `worldserver`
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| AzerothCore | `17.0.0-dev (f22d734)` |
+| AzerothCore | `17.0.0-dev (501c0ac)` |
 | Modules | `mod-ale (279d095)` |
 | Targets | `authserver, worldserver, db-import` |
 | MySQL Client | `Oracle MySQL 8.4 LTS` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64` |
-| Uncompressed size (per arch) | `amd64: 178.8 MB` |
-| Last verified build (UTC) | `2027-01-01` |
-| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
-| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:027a80cf83ab6fafb79431c6dab3ace6d46d8d362c4045df8cec2d45f5759669` |
+| Uncompressed size (per arch) | `amd64: 178.7 MB` |
+| Last verified build (UTC) | `2027-01-02` |
+| Published multi-arch digest | `dgcosenza/ac-wotlk-worldserver@sha256:a85de080fc718a2fa2bf216c71e649819d7f080671905033efca743d5b57ddf1` |
+| GHCR mirror | `ghcr.io/dgcosenza/ac-wotlk-worldserver@sha256:a85de080fc718a2fa2bf216c71e649819d7f080671905033efca743d5b57ddf1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/ac-wotlk-worldserver@sha256:a85de080fc718a2fa2bf216c71e649819d7f080671905033efca743d5b57ddf1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (20 upstream-unfixed) |
 
 **Recent upstream changes:**
-- AzerothCore master advanced from c030748 to f22d734.
-- bc30ff1: fix(DB/Locales): Correct Korean acore_string argument slots (#29703)
-- 1fa4673: chore(DB): import pending files
-- 011668a: refactor(Core/Server): Drop AccountMgr.h from WorldSession.h (#29698)
-- cb20a67: feat(Core/Scripting): Add PlayerScript hook OnPlayerCanConsumeAmmo (#29620)
+- AzerothCore master advanced from f22d734 to 501c0ac.
+- 8f2d891: fix(Core/Groups): Show group members in battlegrounds correctly (#29833)
+- b7818cf: chore(DB): import pending files
+- 48f8ea4: fix(Core/Items): Check bank and trade when socketing gems (#29848)
+- f2858df: feat(Scripts/Commands): Add .go gameobject name (#29825)
 <!-- versions:end -->
 
 ---
